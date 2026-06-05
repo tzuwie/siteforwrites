@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Works</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Mono:wght@300;400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Reset & Variables ──────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #0a0a0c;
+      --surface:     #111116;
+      --surface-2:   #18181f;
+      --border:      rgba(255,255,255,0.07);
+      --border-hover:rgba(255,255,255,0.16);
+      --text:        #e8e8f0;
+      --muted:       rgba(232,232,240,0.38);
+      --dimmer:      rgba(232,232,240,0.18);
+      --accent:      #0032e8;
+      --accent-dim:  rgba(200,250,100,0.10);
+      --accent-glow: rgba(200,250,100,0.18);
+      --radius:      6px;
+      --nav-h:       56px;
+      --ease:        cubic-bezier(0.22, 1, 0.36, 1);
+      --reader-max:  680px;
+    }
+
+    html, body {
+      height: 100%;
+      background: url("Esdeath.gif") center/cover fixed no-repeat;
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    /* ─── Grain ──────────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: -20%; left: 50%;
+      transform: translateX(-50%);
+      width: 80vw; height: 60vh;
+      background: radial-gradient(ellipse, rgba(200,250,100,0.04) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── Navbar ─────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10,10,12,0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 100;
+    }
+
+    /* Left dropdown */
+    .nav-left { position: relative; }
+
+    .dropdown-toggle {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; letter-spacing: 0.08em;
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      user-select: none;
+    }
+    .dropdown-toggle:hover {
+      border-color: var(--border-hover);
+      background: rgba(255,255,255,0.05);
+    }
+    .dropdown-toggle .chevron {
+      width: 12px; height: 12px;
+      transition: transform 0.25s var(--ease);
+      opacity: 0.6;
+    }
+    .nav-left.open .chevron { transform: rotate(180deg); }
+
+    .dropdown-menu {
+      position: absolute; top: calc(100% + 8px); left: 0;
+      min-width: 180px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      opacity: 0; transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+      z-index: 200;
+    }
+    .nav-left.open .dropdown-menu {
+      opacity: 1; transform: translateY(0); pointer-events: all;
+    }
+    .dropdown-menu a {
+      display: block; padding: 10px 16px;
+      font-size: 12px; letter-spacing: 0.06em;
+      color: var(--muted); text-decoration: none;
+      transition: color 0.15s, background 0.15s;
+    }
+    .dropdown-menu a:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .dropdown-menu a + a { border-top: 1px solid var(--border); }
+
+    /* Right nav buttons */
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { color: var(--text); border-color: var(--border-hover); background: rgba(255,255,255,0.04); }
+    .nav-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+    /* ─── Page wrapper ───────────────────────────────────────── */
+    .page {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      padding-top: var(--nav-h);
+    }
+
+    /* ─── GRID VIEW ──────────────────────────────────────────── */
+    #gridView {
+      padding: 56px 40px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .grid-header {
+      margin-bottom: 48px;
+      animation: fadeUp 0.5s var(--ease) both;
+    }
+    .grid-header .label {
+      font-size: 10px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .grid-header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--text);
+    }
+    .grid-header p {
+      margin-top: 12px;
+      font-size: 13px; color: var(--muted);
+      max-width: 420px; line-height: 1.7;
+    }
+
+    /* Series section */
+    .series-section { margin-bottom: 56px; }
+    .series-section + .series-section {
+      border-top: 1px solid var(--border);
+      padding-top: 48px;
+    }
+
+    .series-label {
+      font-size: 10px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .series-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px; font-weight: 600;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    /* Chapter card */
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s var(--ease);
+      animation: fadeUp 0.5s var(--ease) both;
+      position: relative;
+      overflow: hidden;
+    }
+    .chapter-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--accent-dim) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .chapter-card:hover {
+      border-color: rgba(200,250,100,0.3);
+      background: var(--surface-2);
+      transform: translateY(-2px);
+    }
+    .chapter-card:hover::before { opacity: 1; }
+
+    .card-num {
+      font-size: 10px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent);
+      opacity: 0.7; margin-bottom: 8px;
+    }
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px; font-weight: 600;
+      color: var(--text); margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .card-excerpt {
+      font-size: 11px; color: var(--muted);
+      line-height: 1.65;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-meta {
+      margin-top: 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 10px; color: var(--dimmer);
+      letter-spacing: 0.06em;
+    }
+    .card-arrow {
+      color: var(--accent); opacity: 0;
+      font-size: 14px;
+      transform: translateX(-4px);
+      transition: opacity 0.2s, transform 0.2s var(--ease);
+    }
+    .chapter-card:hover .card-arrow { opacity: 1; transform: translateX(0); }
+
+    /* stagger cards */
+    .chapter-card:nth-child(1) { animation-delay: 0.05s; }
+    .chapter-card:nth-child(2) { animation-delay: 0.10s; }
+    .chapter-card:nth-child(3) { animation-delay: 0.15s; }
+    .chapter-card:nth-child(4) { animation-delay: 0.20s; }
+    .chapter-card:nth-child(5) { animation-delay: 0.25s; }
+    .chapter-card:nth-child(6) { animation-delay: 0.30s; }
+
+    /* ─── READER VIEW ─────────────────────────────────────────── */
+    #readerView {
+      display: none;
+      padding: 48px 24px 100px;
+      max-width: var(--reader-max);
+      margin: 0 auto;
+    }
+    #readerView.visible { display: block; }
+
+    .reader-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: none; border: none;
+      cursor: pointer;
+      padding: 0; margin-bottom: 48px;
+      transition: color 0.2s;
+    }
+    .reader-back:hover { color: var(--accent); }
+    .reader-back svg { transition: transform 0.2s var(--ease); }
+    .reader-back:hover svg { transform: translateX(-3px); }
+
+    .reader-meta {
+      font-size: 10px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 12px; opacity: 0.8;
+    }
+
+    .reader-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 800; line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+
+    .reader-divider {
+      width: 40px; height: 1px;
+      background: var(--accent);
+      opacity: 0.4;
+      margin-bottom: 40px;
+    }
+
+    /* The actual prose */
+    .reader-body {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.85;
+      color: rgba(232,232,240,0.88);
+      white-space: pre-wrap;          /* preserves line breaks when you paste */
+    }
+    .reader-body p { margin-bottom: 1.6em; }
+    .reader-body em { font-style: italic; }
+
+    /* Chapter nav at bottom */
+    .reader-nav {
+      margin-top: 72px;
+      display: flex; justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+    .reader-nav-btn {
+      display: flex; align-items: center; gap: 8px;
+      background: none; border: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted); cursor: pointer;
+      transition: color 0.2s;
+      padding: 0;
+    }
+    .reader-nav-btn:hover { color: var(--accent); }
+    .reader-nav-btn:disabled { opacity: 0.2; cursor: default; pointer-events: none; }
+
+    /* ─── Animations ─────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    nav { animation: fadeUp 0.5s var(--ease) both; }
+
+    .reader-enter {
+      animation: fadeUp 0.4s var(--ease) both;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Navbar ───────────────────────────────────────────── -->
+  <nav>
+    <div class="nav-left" id="navLeft">
+      <button class="dropdown-toggle" id="dropdownToggle" aria-haspopup="true" aria-expanded="false">
+        Menu
+        <svg class="chevron" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="dropdown-menu" role="menu" id="dropdownMenu">
+        <a href="index.html" role="menuitem">Home</a>
+        <a href="#" role="menuitem">About</a>
+        <a href="works.html" role="menuitem">Works</a>
+        <a href="#" role="menuitem">Contact</a>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <button class="nav-btn" onclick="location.href='index.html'">Home</button>
+      <button class="nav-btn active">Works</button>
+      <button class="nav-btn">About</button>
+      <button class="nav-btn">Contact</button>
+    </div>
+  </nav>
+
+  <!-- ─── Page ─────────────────────────────────────────────── -->
+  <div class="page">
+
+    <!-- ── GRID ──────────────────────────────────────────────── -->
+    <div id="gridView">
+      <div class="grid-header">
+        <div class="label">Writing</div>
+        <h1>Works</h1>
+        <p>Select a chapter below to begin reading.</p>
+      </div>
+
+      <!-- ╔══════════════════════════════════════════════════════╗
+           ║  SERIES / NOVEL — edit the title & cards freely     ║
+           ╚══════════════════════════════════════════════════════╝ -->
+      <div class="series-section">
+        <div class="series-label">Novel · Ongoing</div>
+        <div class="series-title">The Pale Revenant</div>
+
+        <div class="chapter-grid" id="chapterGrid">
+          <!-- Cards are injected by JS from the CHAPTERS array below -->
+        </div>
+      </div>
+
+      <!-- Add more <div class="series-section"> blocks for other novels/series -->
+    </div>
+
+    <!-- ── READER ─────────────────────────────────────────────── -->
+    <div id="readerView">
+      <button class="reader-back" id="backBtn">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back to Works
+      </button>
+
+      <div class="reader-meta" id="readerMeta"></div>
+      <h2 class="reader-title" id="readerTitle"></h2>
+      <div class="reader-divider"></div>
+
+      <!-- ╔══════════════════════════════════════════════════════╗
+           ║  Your chapter text goes into #readerBody             ║
+           ║  (filled automatically from the CHAPTERS array)      ║
+           ╚══════════════════════════════════════════════════════╝ -->
+      <div class="reader-body" id="readerBody"></div>
+
+      <div class="reader-nav">
+        <button class="reader-nav-btn" id="prevBtn">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Prev Chapter
+        </button>
+        <button class="reader-nav-btn" id="nextBtn">
+          Next Chapter
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M5 2L10 7L5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /page -->
+
+  <!-- ─── JS ───────────────────────────────────────────────── -->
+  <script>
+    /* ══════════════════════════════════════════════════════════
+       CHAPTERS DATA
+       ─ Add / edit entries here. Paste your full chapter text
+         into the `content` field (use backtick template strings).
+       ══════════════════════════════════════════════════════════ */
+    const CHAPTERS = [
+      {
+        num: "Chapter 01",
+        title: "Chapter Title Here",
+        excerpt: "A short excerpt or description of this chapter for the card preview.",
+        wordCount: "—",
+        content: `In the beginning was the Word, and the Word was with God, and the Word was God.
+
+Before the Word, there was Silence.
+
+Before the Silence, there was the Void.
+
+Before the Void, She.
+
+She beareth no name for names are but chains, and She canst not be bound. The first breath unspoken, the scream swallowed by naught, and the echo ne'er heard.
+
+Neither begotten nor wrought — She simply was. Her name forgotten. Her essence erased from the memory of Gods and men alike.
+
+The Divine wrought four seals to bind the eternal balance.
+
+The Crown to command legions. The Blade to conquer the . The scales to judge man and . The Mark to end all.
+
+Seals bound to a chosen vessel, an arbiter betwixt worlds, and keepers of the sacred threshold. These seals are bound to a curse — an unyielding chain that binds fate of these keepers, but these seals could not bind her.
+
+Ever—
+
+W̵̻̣͕͍̦͈͎̪̲̄̑̿́̈́̀͛̐̒̏̚̕Ḛ̸̡̧̧̩͍͚͎͖̞̪̦̙̥̘̩̲̬̩̻̲͖͕͍̘̤̑̿̀͋̀̉̀̐̒͑̏̓̂̓͆̏̓̈́̃̃͝ͅͅ ̵̧̠̪̭̝̯͕͉͓͎̼̙̺̒̄̓̀̂̈́̃̃͌̓̎̑͆̓͌͋͑̇͑̈̅͛̽͛̚Å̴̟̼̪̞̳̟͕̈́͛Ṛ̷̛̯̬̻͕̳͔̥̭̜̹̯̯̪̭͓̙͍̪̻̺̳̇͊͆̑̑̓̊͋̇̈́͊̊̄͊̍͐̈͌͗̑̾́̌̑͌̒͗͋͘̚͘̕͠͠ͅͅͅE̸͙̩̒̎ ̶̡̢̣̩̥̯͇̞̻̫̦̻̟͎̲̟͖͕̜̼̰̗̖͇̀̈́̿̇̀̒̋̋̐̃̀̒̽̽͋̾͆́̈̒̏̊͂͠͝͠͝I̶̡̨̡̨̛̝̼̩͔̘̠̟̙͉̳̩͍͔̠̟̘̫̘̮͈̰͇̱̲̯̒̃͒̊̃̑̒̊́̿̃͊̓͑̊̈́̍̉̃́̏̂̿̈́̀͑̂͆̽̽̍͜͝͝N̸̨̡̢̛̟̮͍̲̦̜̘͉̞͇̼͓̱̟͍̯̬̠̻͖͉̝̥̼̻̞͆͑́̄̌̍̋̒̏͌̈͆̄͐̕͝Ę̷̡̡̢̧̯̭͔̻̟͕̘̙̣̤̺̼͉͙̰̫̫̰͎̰̥̈́̔̍̏͂̀͜V̸̫̺̪̘͚͇̼͙̝̦͕͇̜͓̻̙̈́I̸̞͐̐̉̿͑̆̓́̃̐̀̌̕͝T̴̡͖̜̞̗̜̟̯̻̝̤̺̫̣͎͈͍͇̟̥̯̺̪̮̯̘͉̝͋̑́̄̿̓̈́̎͝ͅͅĄ̵̢̨̗̰̻̩̘͚͓̱͙̼̙̭̹̞̫̖̤͈̤̞̰͕͕̣̟̲͔̣̳̻̺̯͛͆̍̈́̅̊͋̊̊͝͝B̵̧̨̛͉̰̗͉̟̗͈͍̰͎̳̖̱̝̔́̀̄̄̐͆̓̐̄̀̈́̀́̚ͅL̴̳̖̞̤̇͋̃̄E̸̺̲͈̳̻̝̝͖͕̘͛̐̿͗̏́̓͊̀̀̉̾͒̈́̋̍̌̾̎͋̈́́̚
+
+`
+      },
+      {
+        num: "Chapter 02",
+        title: "Chapter Title Here",
+        excerpt: "A short excerpt or description of this chapter for the card preview.",
+        wordCount: "—",
+        content: `Paste your second chapter text here.`
+      },
+      {
+        num: "Chapter 03",
+        title: "Chapter Title Here",
+        excerpt: "A short excerpt or description of this chapter for the card preview.",
+        wordCount: "—",
+        content: `Paste your third chapter text here.`
+      },
+    ];
+    /* ══════════════════════════════════════════════════════════ */
+
+    // ── Build grid cards ────────────────────────────────────
+    const grid      = document.getElementById('chapterGrid');
+    const gridView  = document.getElementById('gridView');
+    const readerView= document.getElementById('readerView');
+    const readerMeta= document.getElementById('readerMeta');
+    const readerTitle=document.getElementById('readerTitle');
+    const readerBody= document.getElementById('readerBody');
+    const backBtn   = document.getElementById('backBtn');
+    const prevBtn   = document.getElementById('prevBtn');
+    const nextBtn   = document.getElementById('nextBtn');
+
+    let currentIndex = 0;
+
+    function buildCards() {
+      CHAPTERS.forEach((ch, i) => {
+        const card = document.createElement('div');
+        card.className = 'chapter-card';
+        card.innerHTML = `
+          <div class="card-num">${ch.num}</div>
+          <div class="card-title">${ch.title}</div>
+          <div class="card-excerpt">${ch.excerpt}</div>
+          <div class="card-meta">
+            <span>${ch.wordCount} words</span>
+            <span class="card-arrow">→</span>
+          </div>`;
+        card.addEventListener('click', () => openReader(i));
+        grid.appendChild(card);
+      });
+    }
+
+    function openReader(index) {
+      currentIndex = index;
+      const ch = CHAPTERS[index];
+
+      readerMeta.textContent  = ch.num;
+      readerTitle.textContent = ch.title;
+
+      // Render paragraphs
+      readerBody.innerHTML = ch.content
+        .split(/\n\n+/)
+        .map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`)
+        .join('');
+
+      // Nav buttons
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === CHAPTERS.length - 1;
+
+      gridView.style.display  = 'none';
+      readerView.classList.add('visible');
+      readerView.classList.add('reader-enter');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      // Remove animation class after it plays so re-opening re-triggers it
+      readerView.addEventListener('animationend', () => {
+        readerView.classList.remove('reader-enter');
+      }, { once: true });
+    }
+
+    function closeReader() {
+      readerView.classList.remove('visible');
+      gridView.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    backBtn.addEventListener('click', closeReader);
+    prevBtn.addEventListener('click', () => openReader(currentIndex - 1));
+    nextBtn.addEventListener('click', () => openReader(currentIndex + 1));
+
+    // ── Dropdown ────────────────────────────────────────────
+    const navLeft        = document.getElementById('navLeft');
+    const dropdownToggle = document.getElementById('dropdownToggle');
+    const dropdownMenu   = document.getElementById('dropdownMenu');
+
+    dropdownToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = navLeft.classList.toggle('open');
+      dropdownToggle.setAttribute('aria-expanded', isOpen);
+    });
+    document.addEventListener('click', () => {
+      navLeft.classList.remove('open');
+      dropdownToggle.setAttribute('aria-expanded', false);
+    });
+    dropdownMenu.addEventListener('click', (e) => e.stopPropagation());
+
+    // ── Nav buttons ─────────────────────────────────────────
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        if (this.textContent.trim() === 'Home') return;
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // ── Init ─────────────────────────────────────────────────
+    buildCards();
+  </script>
+</body>
+</html>
